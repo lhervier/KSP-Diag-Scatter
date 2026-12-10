@@ -8,6 +8,18 @@ namespace com.github.lhervier.ksp.diag.scatter
     /// </summary>
     internal static class FormatUtils
     {
+        /// <summary>A rank or a record number.</summary>
+        public static string Format(int number)
+        {
+            return number.ToString(CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>A distance in metres, to the centimetre, or "--" when there is nothing to show.</summary>
+        public static string FormatMetres(double m)
+        {
+            return double.IsNaN(m) ? "--" : m.ToString("N2", CultureInfo.InvariantCulture);
+        }
+
         /// <summary>
         /// A distance in millimetres, to the thousandth, or "--" when there is nothing to show.
         /// </summary>

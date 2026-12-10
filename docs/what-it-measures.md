@@ -3,6 +3,10 @@
 Stock builds the scatter of a terrain quad as one mesh per kind of scatter, each held by an object of its
 own, a *holder* (`PQSMod_LandClassScatterQuad`).
 
+The window reads one thing, live: [the root point of an object](#the-root-point-of-an-object), for the
+objects nearest to the craft and for the one pinned. Readings 1 to 7 are the detailed readings, written to
+`KSP.log` on their buttons.
+
 Readings 1 to 5 are taken together, at each press of *Record the rocks*: readings 1 to 4 on every quad
 carrying scatter around the craft, reading 5 on the quad nearest to it. Every position is read as a
 *height*: its distance from the centre of the body, in double precision, from the exact position of that
@@ -14,6 +18,35 @@ the pools the holders come from, during a flight or across scene switches.
 Reading 7 compares, within one reading, where an object is drawn with where the physics engine holds the
 collider of that same object. It only comes out with a mod that gives
 the scatter colliders, since stock gives it none.
+
+## The root point of an object
+
+Stock draws each object of a kind of scatter as a copy of the same model, turned, scaled evenly and moved
+onto its quad, all of them written into the one mesh of their holder, which is drawn through the holder's
+matrix (`PQSLandControl.LandClassScatter.CreateScatterMesh`). Where it moved each copy to is not kept: the
+*root point* of an object is where the origin of its model lands, as drawn.
+
+The mod finds it from three vertices spread over the model, the same three in every copy of it: the frame
+they span on the model and the frame they span on the object give the turn, the distance between two of
+them the scale, and from there the place of the origin. This holds for flat models too, such as the two
+squares back to back stock draws a kind of scatter with when it has no model of its own, which the mod
+takes the same way stock builds them. The root point is then drawn through the holder's matrix.
+
+Three distances, in millimetres:
+
+- **Root**: from the centre of the body to the root point, in double precision, from the exact position of
+  that centre (`CelestialBody.position`);
+- **Ground under root**: from the centre of the body to the ground right under the root point, the terrain
+  collision surface a ray cast straight down from 100 m above it hits, as for
+  [the objects against the ground](#5-the-objects-against-the-ground);
+- **Above ground**: the first minus the second. Stock sinks each kind of scatter by an offset of its own
+  (`verticalOffset`): on flat ground, a root point reads exactly that offset below the ground.
+
+An object is named after its quad, its kind of scatter and its rank among the objects of its holder: stock
+places the scatter of a quad from a seed, so the same object keeps the same name from one load of a save to
+the next. The list holds the ten objects nearest to the craft, the nearest first, searched again twice a
+second; the pinned object is read at every frame, and found again by its name if its quad hands its holder
+over to another.
 
 ## 1. The centre of the quad
 

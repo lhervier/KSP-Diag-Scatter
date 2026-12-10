@@ -18,6 +18,33 @@ namespace com.github.lhervier.ksp.diag.scatter
             return (position - body.position).magnitude;
         }
 
+        /// <summary>
+        /// The height of the ground right under a world position, in metres from the centre of the body; NaN when
+        /// no terrain is found there.
+        /// </summary>
+        public static double GroundUnder(Vector3d point, CelestialBody body)
+        {
+            // Down the vertical, from high above the point, onto the terrain layer: the ground is a surface without
+            // thickness that a ray only hits from above, and scatter is sunk into it. Stock rocks have no collider,
+            // but Kopernicus can give them one on that same layer, which would stop the ray on top of the rock:
+            // every hit is kept, and the nearest one on a terrain quad is the ground.
+            Vector3d up = (point - body.position).normalized;
+            Vector3 start = (Vector3)(point + up * Constants.RAY_START_HEIGHT);
+            RaycastHit[] hits = Physics.RaycastAll(start, -(Vector3)up, 2f * Constants.RAY_START_HEIGHT,
+                1 << Constants.TERRAIN_LAYER, QueryTriggerInteraction.Ignore);
+            double groundM = double.NaN;
+            float groundDistance = float.MaxValue;
+            foreach (RaycastHit hit in hits)
+            {
+                if (hit.distance < groundDistance && hit.collider.GetComponent<PQ>() != null)
+                {
+                    groundM = HeightOf(hit.point, body);
+                    groundDistance = hit.distance;
+                }
+            }
+            return groundM;
+        }
+
         /// <summary>The translation of a transform's local to world matrix: where Unity draws it, in the world.</summary>
         public static Vector3d MatrixTranslation(Transform transform)
         {
