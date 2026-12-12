@@ -161,6 +161,19 @@ namespace com.github.lhervier.ksp.diag.scatter
             line.RootMm = HeightUtils.HeightOf(root, body) * 1000.0;
             line.GroundMm = HeightUtils.GroundUnder(root, body) * 1000.0;
             line.AboveGroundMm = line.RootMm - line.GroundMm;
+
+            // A mod that gives the scatter colliders puts one object per rock under the holder, in the order the
+            // rocks were built (measures.RockMeasure.TakeAll pairs them the same way).
+            if (Index < Holder.transform.childCount)
+            {
+                measures.ColliderMeasure collider = measures.ColliderMeasure.Take(
+                    Holder.transform.GetChild(Index), Holder.transform.localToWorldMatrix, Holder.quad, body);
+                if (collider != null)
+                {
+                    line.ColliderUpMm = collider.UpMm;
+                    line.ColliderAcrossMm = collider.AcrossMm;
+                }
+            }
             return line;
         }
 

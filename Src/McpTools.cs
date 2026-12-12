@@ -17,7 +17,9 @@ namespace com.github.lhervier.ksp.diag.scatter
                 "flown, the nearest first (nearby), and the pinned one (pinned, null when none is). Each line: " +
                 "Scatter (its name: quad / kind #rank), DistanceM, and its root point, where the origin of its model " +
                 "is drawn: RootMm (from the centre of the body), GroundMm (the ground right under it, from the " +
-                "centre of the body), AboveGroundMm.")]
+                "centre of the body), AboveGroundMm; and the gap between its collider, where the physics engine " +
+                "holds it, and the object drawn: ColliderUpMm (positive: the collider above) and ColliderAcrossMm, " +
+                "null when the object has no collider (stock scatter has none).")]
         internal static object List()
         {
             KSPDiagScatter window = Window();
@@ -45,7 +47,8 @@ namespace com.github.lhervier.ksp.diag.scatter
 
         [McpTool("scatter_record",
             "Presses Record in the window of KSP Diag - Scatter: freezes the line of the pinned object of scatter " +
-                "into its table, and returns it (Scatter, DistanceM, RootMm, GroundMm, AboveGroundMm).")]
+                "into its table, and returns it (Scatter, DistanceM, RootMm, GroundMm, AboveGroundMm, ColliderUpMm, " +
+                "ColliderAcrossMm).")]
         internal static object Record()
         {
             return Window().Record();

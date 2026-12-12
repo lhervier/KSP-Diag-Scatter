@@ -32,6 +32,16 @@ namespace com.github.lhervier.ksp.diag.scatter
         /// </summary>
         public double AboveGroundMm = double.NaN;
 
+        /// <summary>
+        /// Where the physics engine holds the collider of the object against where the object is drawn, along the
+        /// vertical of its quad, positive when the collider stands above: NaN when the object has no collider.
+        /// Stock scatter has none; a mod can give it one.
+        /// </summary>
+        public double ColliderUpMm = double.NaN;
+
+        /// <summary>The same gap once its vertical part is removed; NaN when the object has no collider.</summary>
+        public double ColliderAcrossMm = double.NaN;
+
         public ScatterLine Copy()
         {
             return (ScatterLine)MemberwiseClone();

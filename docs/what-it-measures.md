@@ -134,6 +134,9 @@ whether the rock a craft hits is the rock it can see.
 Each holder's line also gives how many of its objects carry a collider, and the closing line of the
 record how many were measured over the nearest quad. Both read 0 on a stock install.
 
+The window reads the same gap for each object it lists, and for the pinned one at every frame: its columns
+*Collider up* and *Collider across*, empty for an object without a collider.
+
 **What limits it.** An object is matched to the collider under its holder by rank, in the order the game
 built them, which is how the mods that add them proceed. A mod that ordered them another way would give
 gaps of metres, not of millimetres, and the mismatch would be plain.

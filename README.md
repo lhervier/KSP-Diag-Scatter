@@ -41,7 +41,9 @@ ground. Two other readings check the holder pools and, where a mod adds them, th
 The columns: *Distance*, from the craft, in metres; *Root*, the distance from the centre of the body to the
 root point, in millimetres; *Ground under root*, the same for the ground right under it, found by a ray cast
 straight down onto the terrain; *Above ground*, the difference, negative when the root point is below the
-ground, as stock sinks scatter on purpose.
+ground, as stock sinks scatter on purpose; *Collider up* and *Collider across*, where the physics engine holds
+the collider of the object against where the object is drawn, `--` when it has none: stock scatter has no
+collider, a mod can give it one ([reading 7](docs/what-it-measures.md#7-the-collider-of-each-object)).
 
 ## Taking a detailed reading
 
@@ -68,7 +70,7 @@ as a player would. Without the server, this mod runs the same.
 
 | tool | what it does |
 |---|---|
-| `scatter_list` | reads the list of the nearest objects (`nearby`) and the pinned one (`pinned`): `Scatter`, `DistanceM`, `RootMm`, `GroundMm`, `AboveGroundMm` |
+| `scatter_list` | reads the list of the nearest objects (`nearby`) and the pinned one (`pinned`): `Scatter`, `DistanceM`, `RootMm`, `GroundMm`, `AboveGroundMm`, `ColliderUpMm`, `ColliderAcrossMm` (null without a collider) |
 | `scatter_pin` | presses *Pin* on the line at `rank` (from 1, the nearest), and returns it |
 | `scatter_unpin` | presses *Unpin* |
 | `scatter_record` | presses *Record*: freezes the line of the pinned object into the table, and returns it |

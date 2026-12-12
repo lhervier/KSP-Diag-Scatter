@@ -137,7 +137,7 @@ namespace com.github.lhervier.ksp.diag.scatter
         {
             GUILayout.BeginHorizontal();
             DrawCells("Record #", "Scatter", "Distance (m)", "Root (mm)", "Ground under root (mm)",
-                "Above ground (mm)");
+                "Above ground (mm)", "Collider up (mm)", "Collider across (mm)");
             GUILayout.EndHorizontal();
 
             // Recorded lines
@@ -206,11 +206,12 @@ namespace com.github.lhervier.ksp.diag.scatter
         private static void DrawLine(string rank, ScatterLine line)
         {
             DrawCells(rank, line.Scatter, FormatUtils.FormatMetres(line.DistanceM), FormatUtils.Format(line.RootMm),
-                FormatUtils.Format(line.GroundMm), FormatUtils.FormatSigned(line.AboveGroundMm));
+                FormatUtils.Format(line.GroundMm), FormatUtils.FormatSigned(line.AboveGroundMm),
+                FormatUtils.FormatSigned(line.ColliderUpMm), FormatUtils.Format(line.ColliderAcrossMm));
         }
 
         private static void DrawCells(string rank, string scatter, string distance, string root, string ground,
-            string above)
+            string above, string colliderUp, string colliderAcross)
         {
             GUILayout.Label(rank, GUILayout.Width(Constants.COL_RANK));
             GUILayout.Label(scatter, GUILayout.Width(Constants.COL_SCATTER));
@@ -218,6 +219,8 @@ namespace com.github.lhervier.ksp.diag.scatter
             GUILayout.Label(root, GUILayout.Width(Constants.COL_HEIGHT));
             GUILayout.Label(ground, GUILayout.Width(Constants.COL_HEIGHT));
             GUILayout.Label(above, GUILayout.Width(Constants.COL_ABOVE));
+            GUILayout.Label(colliderUp, GUILayout.Width(Constants.COL_COLLIDER));
+            GUILayout.Label(colliderAcross, GUILayout.Width(Constants.COL_COLLIDER));
         }
 
         /// <summary>

@@ -30,6 +30,7 @@ namespace com.github.lhervier.ksp.diag.scatter
         public const float COL_DISTANCE = 80f;
         public const float COL_HEIGHT = 140f;
         public const float COL_ABOVE = 100f;
+        public const float COL_COLLIDER = 120f;
         public const float COL_BUTTON = 60f;
 
         /// <summary>How many of the objects of scatter nearest to the craft the window lists.</summary>
